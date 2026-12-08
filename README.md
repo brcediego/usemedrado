@@ -10,7 +10,7 @@ Funciona em qualquer hospedagem estática: GitHub Pages, Vercel ou Netlify.
 
 ## O que tem na loja
 
-- **Home:** banner, destaques, ofertas, mais vendidos, novidades e benefícios.
+- **Home:** banner editorial com foto lifestyle, seções editoriais (o essencial, monte o look, calçados em destaque), destaques, ofertas, mais vendidos, novidades e benefícios.
 - **Catálogo:** busca, filtros por categoria, faixa de preço, ordenação
   (popularidade, preço, novidades) e disponibilidade, com página de cada produto.
 - **Carrinho:** adicionar/remover, alterar quantidade, subtotal, cupons
