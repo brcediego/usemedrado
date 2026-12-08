@@ -7,9 +7,13 @@
 <meta name="description" content="USEMEDRADO — loja virtual de roupas e acessórios. Camisetas, moletons, calças, calçados e acessórios com entrega para todo o Brasil.">
 <meta property="og:title" content="USEMEDRADO — Loja Virtual">
 <meta property="og:description" content="Roupas e acessórios em preto, branco e cinza. Compra segura, troca fácil e entrega para todo o Brasil.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<div class="top-strip">Frete grátis em pedidos acima de R$ 299</div>
 <header class="site-header">
   <div class="header-top container">
     <a class="logo" href="#/" aria-label="USEMEDRADO — página inicial">USEMEDRADO</a>
@@ -26,8 +30,9 @@
           <option value="dark">Escuro</option>
         </select>
       </label>
-      <button class="icon-btn" id="account-btn" type="button" aria-label="Minha conta">Conta</button>
-      <button class="icon-btn cart-btn" id="cart-btn" type="button" aria-label="Carrinho de compras">Carrinho <span class="cart-count" id="cart-count">0</span></button>
+      <a class="icon-btn" href="#/ajuda" aria-label="Central de ajuda">Ajuda</a>
+      <button class="icon-btn" id="account-btn" type="button" aria-label="Minha conta">Entrar</button>
+      <button class="icon-btn cart-btn" id="cart-btn" type="button" aria-label="Carrinho de compras">Carrinho com <span id="cart-count">0</span> <span id="cart-count-word">itens</span></button>
     </div>
   </div>
   <nav class="category-nav" aria-label="Categorias">
@@ -41,44 +46,38 @@
   <div class="container footer-grid">
     <div>
       <p class="footer-logo">USEMEDRADO</p>
-      <p>Roupas e acessórios essenciais, em preto, branco e cinza.</p>
+      <p>Moda essencial em preto, branco e cinza. Peças atemporais para todos os dias.</p>
       <p><a href="#/sobre">Sobre a loja</a></p>
-    </div>
-    <div>
-      <h3>Comprar</h3>
-      <ul id="footer-categories"></ul>
-    </div>
-    <div>
-      <h3>Ajuda</h3>
-      <ul>
-        <li><a href="#/ajuda">Central de ajuda</a></li>
-        <li><a href="#/politica/entrega">Entrega e frete</a></li>
-        <li><a href="#/politica/trocas">Trocas e devoluções</a></li>
-        <li><a href="#/politica/pagamento">Pagamento</a></li>
-        <li><a href="#/conta">Meus pedidos</a></li>
-      </ul>
     </div>
     <div>
       <h3>Institucional</h3>
       <ul>
+        <li><a href="#/sobre">Sobre a loja</a></li>
         <li><a href="#/politica/termos">Termos de uso</a></li>
-        <li><a href="#/politica/privacidade">Política de privacidade</a></li>
-        <li><a href="#/politica/cookies">Política de cookies</a></li>
-        <li><a href="#/sobre">Sobre a USEMEDRADO</a></li>
+        <li><a href="#/conta">Minha conta</a></li>
+        <li><a href="#/conta">Acompanhar pedido</a></li>
+        <li><a href="#/carrinho">Carrinho</a></li>
       </ul>
     </div>
     <div>
-      <h3>Contato</h3>
+      <h3>Ajuda e políticas</h3>
       <ul>
-        <li>E-mail: <span class="todo">[a preencher pelo proprietário]</span></li>
-        <li>Telefone: <span class="todo">[a preencher pelo proprietário]</span></li>
-        <li>Atendimento: seg. a sex., 9h às 18h</li>
+        <li><a href="#/ajuda">Central de ajuda</a></li>
+        <li><a href="#/politica/trocas">Troca e devolução</a></li>
+        <li><a href="#/politica/entrega">Política de entrega</a></li>
+        <li><a href="#/politica/pagamento">Política de pagamento</a></li>
+        <li><a href="#/politica/privacidade">Política de privacidade</a></li>
+        <li><a href="#/politica/cookies">Política de cookies</a></li>
       </ul>
+    </div>
+    <div>
+      <h3>Categorias</h3>
+      <ul id="footer-categories"></ul>
     </div>
   </div>
   <div class="footer-bottom container">
-    <p>USEMEDRADO — CNPJ: <span class="todo">[a preencher pelo proprietário]</span> — Endereço: <span class="todo">[a preencher pelo proprietário]</span></p>
-    <p>Preços e condições sujeitos a alteração sem aviso prévio. Produtos exibidos são exemplos demonstrativos editáveis.</p>
+    <p>USEMEDRADO · CNPJ <span class="todo">[a preencher pelo proprietário: CNPJ]</span> · Endereço <span class="todo">[a preencher pelo proprietário: endereço completo]</span></p>
+    <p>Loja virtual demonstrativa. Produtos marcados como demonstrativo são exemplos editáveis pelo painel administrativo.</p>
     <p>© 2026 USEMEDRADO. Todos os direitos reservados.</p>
   </div>
 </footer>

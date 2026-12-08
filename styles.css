@@ -19,7 +19,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:"Helvetica Neue",Arial,system-ui,sans-serif;line-height:1.55}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Archivo","Helvetica Neue",Arial,system-ui,sans-serif;line-height:1.55}
 a{color:inherit}
 img{max-width:100%;display:block}
 .container{max-width:1200px;margin:0 auto;padding:0 16px}
@@ -30,7 +30,7 @@ input,select,textarea{font:inherit;color:var(--text);background:var(--surface);b
 input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
 label{display:block;font-weight:600;margin:14px 0 6px}
 h1{font-size:1.7rem;letter-spacing:-.02em}
-h2{font-size:1.35rem;letter-spacing:-.01em;margin:32px 0 14px}
+h2{font-size:1.35rem;letter-spacing:.02em;margin:32px 0 14px;text-transform:uppercase}
 h3{font-size:1.05rem}
 
 /* Header */
@@ -43,7 +43,7 @@ h3{font-size:1.05rem}
 .search button:hover,.btn:hover{opacity:.85}
 .header-actions{display:flex;align-items:center;gap:8px}
 .theme-picker select{width:auto;padding:8px}
-.icon-btn{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px 12px;font-weight:600}
+.icon-btn{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px 12px;font-weight:600;text-decoration:none;display:inline-block}
 .icon-btn:hover{border-color:var(--accent)}
 .cart-count{display:inline-block;min-width:22px;text-align:center;background:var(--accent);color:var(--on-accent);border-radius:999px;padding:1px 6px;font-size:.85rem;margin-left:4px}
 .category-nav{border-top:1px solid var(--border)}
@@ -51,12 +51,20 @@ h3{font-size:1.05rem}
 .nav-row a{padding:8px 12px;text-decoration:none;white-space:nowrap;border-radius:999px;font-weight:600;font-size:.95rem}
 .nav-row a:hover,.nav-row a.active{background:var(--surface-alt)}
 
+/* Top strip */
+.top-strip{background:#0a0a0a;color:#fff;text-align:center;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:8px 16px;border-bottom:1px solid rgba(255,255,255,.15)}
 /* Hero */
-.hero{border-radius:var(--radius);background:linear-gradient(120deg,#111 0%,#333 60%,#555 100%);color:#fff;padding:48px 28px;margin:20px 0 8px}
-.hero h1{font-size:2rem;margin:0 0 8px;color:#fff}
+.hero{border-radius:var(--radius);background:#0a0a0a;color:#fff;margin:20px 0 8px;overflow:hidden;display:grid;grid-template-columns:1fr}
+@media(min-width:860px){.hero{grid-template-columns:1.1fr 1fr}}
+.hero-text{padding:48px 28px;display:flex;flex-direction:column;justify-content:center}
+.hero-text small{color:#bbb;letter-spacing:.14em;font-weight:700}
+.hero h1{font-size:2.4rem;margin:10px 0 8px;color:#fff;letter-spacing:.06em}
 .hero p{color:#ddd;max-width:520px}
-.hero .btn{background:#fff;color:#111;border-color:#fff;margin-top:16px}
-.hero small{display:block;margin-top:12px;color:#bbb}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.hero .btn{background:#fff;color:#111;border-color:#fff}
+.btn-outline{background:transparent!important;color:#fff!important;border-color:#fff!important}
+.hero-photo{min-height:280px}
+.hero-photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(100%)}
 
 /* Product cards */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
@@ -115,7 +123,7 @@ th{font-size:.85rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mu
 /* Product detail */
 .detail{display:grid;grid-template-columns:1fr;gap:24px;margin-top:20px}
 @media(min-width:860px){.detail{grid-template-columns:1fr 1fr}}
-.detail .thumb{background:var(--surface-alt);border-radius:var(--radius);aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.detail .thumb{background:var(--surface-alt);border-radius:var(--radius);aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .detail .thumb img{width:100%;height:100%;object-fit:cover}
 
 /* Admin */
@@ -129,14 +137,18 @@ th{font-size:.85rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mu
 .preview-img{max-width:200px;border-radius:8px;border:1px solid var(--border);margin-top:8px}
 
 /* Footer */
-.site-footer{background:var(--surface-alt);border-top:1px solid var(--border);margin-top:48px;padding:32px 0 16px}
+.site-footer{background:#0a0a0a;color:#d9d9d9;border-top:1px solid #0a0a0a;margin-top:48px;padding:32px 0 16px}
+.site-footer h3{color:#fff}
+.site-footer a{color:#d9d9d9}
+.site-footer .footer-logo{color:#fff}
+.site-footer .todo{color:#999;font-style:italic}
 .footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
 .footer-logo{font-weight:800;letter-spacing:.12em;font-size:1.2rem}
 .site-footer ul{list-style:none;padding:0;margin:0}
 .site-footer li{margin:6px 0}
 .site-footer a{text-decoration:none}
 .site-footer a:hover{text-decoration:underline}
-.footer-bottom{border-top:1px solid var(--border);margin-top:24px;padding-top:16px;font-size:.85rem;color:var(--muted)}
+.footer-bottom{border-top:1px solid #2a2a2a;margin-top:24px;padding-top:16px;font-size:.85rem;color:#999}
 
 /* Policy pages */
 .policy{max-width:760px;margin:0 auto}
@@ -156,8 +168,19 @@ th{font-size:.85rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mu
 .progress span{flex:1;height:6px;border-radius:999px;background:var(--border)}
 .progress span.done{background:var(--success)}
 @media(max-width:640px){
-  .hero{padding:32px 20px}
-  .hero h1{font-size:1.5rem}
+  .hero-text{padding:32px 20px}
+  .hero h1{font-size:1.6rem}
   .header-top{gap:10px}
   .search{order:3;flex-basis:100%}
+}
+
+/* Cookie banner */
+.cookie-banner{position:fixed;left:12px;right:12px;bottom:12px;z-index:150;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cookie-banner p{margin:0;flex:1;min-width:220px;font-size:.95rem}
+.cookie-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+body.cookie-visible .site-footer{padding-bottom:170px}
+body.cookie-visible #toast-root{bottom:180px}
+@media(max-width:640px){
+  body.cookie-visible .site-footer{padding-bottom:230px}
+  body.cookie-visible #toast-root{bottom:240px}
 }
