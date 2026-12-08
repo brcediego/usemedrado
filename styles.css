@@ -260,3 +260,102 @@ body.cookie-visible #toast-root{bottom:180px}
   .section-head{margin:40px 0 14px}
   .benefits-ed .benefit{border-left:none;padding:0}
 }
+
+/* ---------- Reconstrução estilo Insider (estrutura) ---------- */
+html,body{overflow-x:clip}
+
+/* Hero em largura total, quase a altura da tela */
+.hero-full{width:100vw;margin-left:calc(-50vw + 50%);border-radius:0;margin:0;min-height:min(86vh,780px)}
+.hero-full .hero-photo{min-height:420px}
+.hero-full .hero-photo img{height:100%}
+@media(max-width:860px){
+  .hero-full{min-height:0}
+  .hero-full .hero-photo{min-height:320px}
+}
+
+/* Faixa preta contínua em movimento */
+.marquee{width:100vw;margin-left:calc(-50vw + 50%);background:#0a0a0a;color:#fff;overflow:hidden;padding:12px 0;white-space:nowrap}
+.marquee-track{display:inline-flex;gap:18px;align-items:center;animation:marquee 30s linear infinite;will-change:transform}
+.marquee-item{font-weight:800;letter-spacing:var(--ls-wide);text-transform:uppercase;font-size:var(--fs-small);line-height:1.4}
+.marquee-dot{color:#888}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){.marquee-track{animation:none}}
+
+/* Carrosséis */
+.carousel-nav{display:flex;gap:8px;align-items:center}
+.carousel-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:1.5rem;line-height:1;padding:0 0 2px}
+.carousel-btn:hover{border-color:var(--accent)}
+.carousel-more{text-align:right;margin:12px 0 0}
+.carousel-more a{font-weight:800;text-transform:uppercase;letter-spacing:var(--ls-caps);font-size:var(--fs-small);line-height:1.4;text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:2px}
+
+/* Cards: foto vertical, selo sobre a foto, bolinhas de cor, preços lado a lado */
+.card .thumb{aspect-ratio:3/4;position:relative}
+.badge-off{position:absolute;top:10px;left:10px;z-index:1;background:#111;color:#fff;border-radius:999px;padding:3px 9px;font-size:var(--fs-badge);font-weight:700;line-height:1.4}
+.badge-out{background:var(--danger)}
+.color-dots{display:flex;gap:6px;min-height:18px}
+.color-dot{width:18px;height:18px;border-radius:50%;border:1px solid var(--border);display:inline-block}
+.price-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+
+/* Coleções: 5 banners lado a lado */
+.collections{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+@media(max-width:860px){.collections{grid-template-columns:repeat(2,1fr)}}
+.collection-card{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:3/4;display:block}
+.collection-card img{width:100%;height:100%;object-fit:cover}
+.collection-label{position:absolute;left:0;right:0;bottom:0;padding:32px 12px 12px;color:#fff;font-weight:800;letter-spacing:var(--ls-caps);text-transform:uppercase;background:linear-gradient(0deg,rgba(0,0,0,.65),transparent)}
+
+/* Galeria "na vida real" */
+.real-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:860px){.real-grid{grid-template-columns:repeat(2,1fr)}}
+.real-card{margin:0}
+.real-card img{border-radius:var(--radius);aspect-ratio:3/2;object-fit:cover;width:100%}
+.real-card figcaption{font-weight:600;margin:10px 0}
+.real-card .btn{width:100%}
+
+/* FAQ em sanfona */
+.faq details{border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:10px}
+.faq summary{font-weight:700;cursor:pointer}
+.faq details p{color:var(--muted)}
+
+/* Newsletter */
+.newsletter{background:var(--surface-alt);border-radius:var(--radius);padding:32px 24px;text-align:center;margin:64px 0 0}
+.newsletter h2{margin:0 0 8px}
+.newsletter p{color:var(--muted);max-width:520px;margin:0 auto}
+.newsletter-form{display:flex;gap:8px;max-width:480px;margin:18px auto 0}
+.newsletter-form input{flex:1}
+@media(max-width:640px){.newsletter-form{flex-direction:column}}
+
+/* Catálogo: banner + filtros à esquerda */
+.cat-banner{background:#0a0a0a;color:#fff;border-radius:var(--radius);padding:36px 28px;margin:20px 0 24px}
+.cat-banner h1{color:#fff;margin:6px 0}
+.cat-banner p{color:#ddd;margin:0}
+.cat-banner .eyebrow{color:#bbb}
+.catalog-layout{display:grid;grid-template-columns:240px 1fr;gap:24px;align-items:start}
+@media(max-width:860px){.catalog-layout{grid-template-columns:1fr}}
+.catalog-filters{border:1px solid var(--border);border-radius:var(--radius);padding:16px;position:sticky;top:140px}
+@media(max-width:860px){.catalog-filters{position:static}}
+.catalog-filters summary{font-weight:800;text-transform:uppercase;letter-spacing:var(--ls-caps);cursor:pointer}
+.catalog-filters label{margin-top:14px}
+
+/* Detalhe do produto */
+.detail-gallery .detail-main{aspect-ratio:4/5}
+.detail-thumbs{display:flex;gap:10px;margin-top:10px}
+.detail-thumb-btn{width:76px;height:96px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:var(--surface-alt)}
+.detail-thumb-btn.selected{border-color:var(--accent)}
+.detail-thumb-btn img{width:100%;height:100%;object-fit:cover}
+.detail-crop{object-position:50% 25%;transform:scale(1.9);transform-origin:50% 30%}
+.opt-block{margin:14px 0}
+.opt-group{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.opt-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 14px;font-weight:700;min-width:44px;width:auto}
+.opt-btn.selected{border-color:var(--accent);background:var(--accent);color:var(--on-accent)}
+.opt-btn.color-opt{width:30px;height:30px;min-width:0;padding:0;border-radius:50%;border:2px solid var(--border)}
+.opt-btn.color-opt.selected{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--accent)}
+.btn-buy{padding:16px;font-size:1.05rem;letter-spacing:var(--ls-small);margin-top:8px}
+.bundle{margin-top:48px}
+.bundle-grid{grid-template-columns:repeat(3,1fr)}
+@media(max-width:640px){.bundle-grid{grid-template-columns:repeat(2,1fr)}}
+.product-desc details{border-top:1px solid var(--border);padding:16px 0;margin-top:32px}
+.product-desc summary{font-weight:800;text-transform:uppercase;letter-spacing:var(--ls-caps);cursor:pointer}
+.reviews{margin-top:32px}
+.review{border-top:1px solid var(--border);padding:14px 0}
+.review p{margin:6px 0 0;color:var(--muted)}
+.stars{letter-spacing:.1em;font-size:1.05rem}
