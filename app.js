@@ -243,9 +243,9 @@ function productCard(p) {
     <a class="thumb" href="#/produto/${p.id}" aria-label="Ver ${esc(p.name)}"><img src="${productImage(p)}" alt="${esc(p.name)}" loading="lazy"></a>
     <div class="card-body">
       <h3><a href="#/produto/${p.id}">${esc(p.name)}</a></h3>
-      <div class="muted" style="font-size:.85rem">${esc(p.category)}</div>
+      <div class="muted card-cat">${esc(p.category)}</div>
       <div class="tag-row"><span class="tag">Demonstrativo</span>${p.tags.includes("new") ? '<span class="tag">Novidade</span>' : ""}${p.tags.includes("bestseller") ? '<span class="tag">Mais vendido</span>' : ""}</div>
-      ${pct ? `<div><span class="discount-badge">-${pct}%</span> <span class="price-old">${BRL(p.price)}</span></div>` : ""}
+      ${pct ? `<div class="price-old-row"><span class="discount-badge">-${pct}%</span> <span class="price-old">${BRL(p.price)}</span></div>` : ""}
       <div class="price">${BRL(effectivePrice(p))}</div>
       <div class="installments">${installments(p)}</div>
       ${out ? '<div class="stock-out">Produto esgotado</div>' : ""}
@@ -310,6 +310,7 @@ function viewHome() {
   ${sectionGrid("Destaques", featured, "#/catalogo?ordem=popularidade", { eyebrow: "OS QUERIDINHOS", gridClass: "grid-featured" })}
   <section class="editorial-band">
     <img src="${ED_SNEAKERS}" alt="Tênis casual branco em movimento na calçada" loading="lazy">
+    <div class="editorial-band-scrim" aria-hidden="true"></div>
     <div class="editorial-band-text">
       <div class="eyebrow">CALÇADOS</div>
       <h2>Tênis branco vai com tudo.</h2>
@@ -426,8 +427,8 @@ function viewProduct(id) {
       <h1>${esc(p.name)}</h1>
       <div class="tag-row">${p.tags.includes("new") ? '<span class="tag">Novidade</span>' : ""}${p.tags.includes("bestseller") ? '<span class="tag">Mais vendido</span>' : ""}${p.tags.includes("featured") ? '<span class="tag">Destaque</span>' : ""}</div>
       <p>${esc(p.desc)}</p>
-      ${pct ? `<p><span class="discount-badge">-${pct}%</span> <span class="price-old">${BRL(p.price)}</span></p>` : ""}
-      <p class="price" style="font-size:1.6rem">${BRL(effectivePrice(p))}</p>
+      ${pct ? `<p class="price-old-row"><span class="discount-badge">-${pct}%</span> <span class="price-old">${BRL(p.price)}</span></p>` : ""}
+      <p class="price price-lg">${BRL(effectivePrice(p))}</p>
       <p class="installments">${installments(p)}</p>
       ${out ? '<p class="stock-out">Produto esgotado no momento.</p>' : `<p><strong>Disponível:</strong> ${p.stock} unidade(s) em estoque.</p>`}
       <p>
